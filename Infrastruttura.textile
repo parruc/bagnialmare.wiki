@@ -1,0 +1,76 @@
+h1. Prerequisiti 
+
+* Python version = 2.7
+* -Django version = 1.5- Questo è già specificato nel requirements.txt
+
+h2. Installazione
+
+h3. Librerie
+
+@libjpeg libxml2 libxslt libtiff libzip e relativi pacchetti dev@
+
+h3. Altri pacchetti di sistema
+
+@python postgresql postgis python-pip@
+
+h4. Virtualenv e pacchetti python
+
+bc.. pip install virtualenv virtualenvwrapper
+mkvirtualenv ombrelloni --no-site-packages
+workon ombrelloni
+git clone https://parruc@bitbucket.org/flyingfrog/4hm.git
+cd 4hm/ombrelloni
+pip install -r requirements.txt
+chmod a+x manage.py
+
+h2. Configurazione
+
+h3. Modalità di autenticazione de BB
+
+Modificare il file @/etc/postgresql/9.1/main/pg_hba.conf@ in modo da permettere l'autenticazione md5 in locale; sostituire quindi peer con md5 e riavviare il servizio.
+
+postgres crea un utente postgres quindi andiamo a creare utente e DB usando quell'utente:
+
+h3. Creazione dell'utente e del DB con estensione postgis
+
+bc.. su -l postgres
+psql
+CREATE database ombrelloni;
+CREATE USER ombrelloni WITH PASSWORD 'ombrelloni';
+GRANT ALL PRIVILEGES ON DATABASE ombrelloni to ombrelloni;
+\connect ombrelloni
+CREATE EXTENSION postgis;
+\q
+exit
+
+h3. Creazione dello schema
+
+Creiamo lo schema  del DB a partire dal modello Django
+
+bc.. cd 4hm/ombrelloni
+./manage.py syncdb
+./manage.py migrate (per ora non dovrebbe essere necessario)
+
+h3. Importazione dati
+
+Facciamo scraping dei dati ottenendo dei json e importiamo in Django (quindi nel DB) i dati così ottenuti.
+
+bc.. cd scripts/scraping
+python import_cervia.py
+python import_cesenatico.py
+python import_ferrara.py
+python import_ravenna.py
+cd ../..
+./manage.py import_services
+./manage.py import_bagni
+
+h2. Come generare la documentazione tecnica
+
+Questo progetto usa sphinx per la generazione della documentazione. Qui potete trovare la "Documentazione di Sphinx":http://sphinx-doc.org/
+
+per lanciare la compilazione della documentazione è sufficiente fare:
+
+bc.. #!bash
+cd doc
+make html
+chrome _build/html/index.html

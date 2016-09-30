@@ -1,0 +1,4 @@
+# Bagni con pagine web interessanti #
+* [Balmor.it](http://www.balmor.it/content/tariffe.php) possibilità di prenotare, **variazione delle tariffe in base alla stagione**, descrizione dei servizi, hotel consigliati. Pagina orribile ma le funzionalità sono quelle che più o meno abbiamo previsto.
+* [Bagno Bologna](http://www.bagnobologna.it/prenotazioni.php) Interessante **integrazione della'account facebook** in home page, integrazione anche **servizio meteo**. Prenotazioni non funzionanti.
+* [Peperittima](http://www.peperittima.it) Fighetti con sito professionale. Listino, offerte, servizi. Link finto a tripadvisor che manda nel listino e **rating degli utenti** powered by openfeedback.it (mai visto prima).
